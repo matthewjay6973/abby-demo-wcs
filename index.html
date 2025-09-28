@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>WebChatSales • Sales While You Sleep</title>
+<meta name="description" content="WebChatSales is an autonomous AI sales department: website generation, social content, outbound lead gen, and 24/7 activity tracking.">
+<style>
+:root{
+--bg:#0f172a;--panel:#0b132b;--text:#e5e7eb;--muted:#94a3b8;--border:#294168;--brand:#1e7bd3;--accent:#4fb3ff;--ok:#10b981;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.55}
+.container{max-width:1120px;margin:0 auto;padding:20px}
+header{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.94);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--border);}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));
+display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px}
+.navlinks{display:flex;gap:16px;color:var(--muted);font-size:14px}
+.navlinks a{color:var(--muted);text-decoration:none}
+.navlinks a:hover{color:#cfe1ff}
+.hero{padding:32px 0;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{
+content:"";position:absolute;inset:0;
+background:
+radial-gradient(60rem 60rem at -10% 120%, rgba(79,179,255,.08), transparent 60%),
+radial-gradient(50rem 50rem at 120% -10%, rgba(30,123,211,.10), transparent 60%);
+pointer-events:none;
+}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+h1{margin:0 0 8px;font-size:34px}
+.small{color:var(--muted);font-size:13px}
+.pillrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#13213d;border:1px solid #28436e;border-radius:12px;padding:10px 12px}
+.cta{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn{padding:12px 16px;border-radius:10px;background:var(--brand);color:#fff;border:1px solid var(--brand);cursor:pointer;text-decoration:none;font-weight:700}
+.btn.alt{background:#14213b;border:1px solid #3a568a;color:#dbeafe}
+/* Grid helpers */
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.four{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.two{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.four{grid-template-columns:1fr}}
+/* Chat */
+#chat{min-height:280px;max-height:460px;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
+.row{display:flex;gap:8px;margin:10px 0}
+.right{justify-content:flex-end}.left{justify-content:flex-start}
+.bubble{max-width:82%;padding:10px 12px;border-radius:14px;word-wrap:break-word;white-space:pre-wrap}
+.user{background:#13315c;border:1px solid #2f5fa1}
+.ai{background:#0f2547;border:1px solid #2a4a7b}
+.meta{font-size:11px;color:#a3b0c2;margin-top:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.actions button{background:#14213b;border:1px solid #3a568a;color:#dbeafe;padding:10px 12px;border-radius:10px;cursor:pointer}
+form{display:flex;gap:8px;margin-top:10px}
+input{flex:1;padding:12px;border-radius:10px;border:1px solid #2a3b5f;background:#0b132b;color:#fff}
+button.send{padding:12px 14px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+/* Offer grid */
+.offer{background:#0d1a33;border:1px solid #22375d;border-radius:12px;padding:14px}
+.offer h3{margin:0 0 6px}
+.offer ul{margin:6px 0 0 18px}
+/* Testimonials */
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.t{background:#0d1a33;border:1px solid #22375d;border-radius:12px;padding:12px}
+.t .quote{font-style:italic}
+.t .name{margin-top:8px;color:#cfe1ff;font-weight:700}
+.t .role{color:#9fb0c9;font-size:12px}
+/* Calendar */
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.slot{background:#0d1a33;border:1px solid #22375d;border-radius:12px;padding:12px}
+.slot b{display:block;margin-bottom:6px;color:#cfe1ff}
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan{background:#0d1a33;border:1px solid #22375d;border-radius:12px;padding:14px}
+.plan h3{margin:0 0 6px}
+.price{font-size:24px;font-weight:800;margin:4px 0 8px}
+.plan ul{margin:6px 0 0 18px}
+@media(max-width:980px){.pricing{grid-template-columns:1fr}}
+/* Footer */
+footer{border-top:1px solid var(--border);margin-top:28px}
+footer .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;color:#9aa9c2}
+</style>
+</head>
+<body>
+<header>
+<div class="nav container">
+<div class="brand">
+<div class="logo">W</div>
+<span>WebChatSales</span>
+</div>
+<nav class="navlinks">
+<a href="#demo">Features</a>
+<a href="#offers">How it Works</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="card" style="border-color:#294d86">
+<h1>🌙 Sales While You Sleep</h1>
+<p class="small">Autonomous AI staff that greets visitors, builds sites, writes social, runs outreach, and logs activity — without babysitting.</p>
+<div class="pillrow">
+<div class="pill">⚡ 24/7 Coverage</div>
+<div class="pill">🛠️ Website + Social</div>
+<div class="pill">📈 Outbound Lead Gen</div>
+</div>
+<div class="cta">
+<a class="btn" href="#demo">Try the Live Demo</a>
+<a class="btn alt" href="#contact">Book a Call</a>
+</div>
+</div>
+</div>
+</section>
+
+<main class="container" id="demo">
+<section class="two">
+<div class="card">
+<h2 style="margin-top:0">Abby — Live Demo</h2>
+<div class="small">Try: <b>price</b>, <b>book demo</b>, <b>demo pizza shop</b>, <b>detroit</b>, <b>security</b>, or <b>demo [any business]</b></div>
+<div id="chat" role="log" aria-live="polite"></div>
+<div class="actions">
+<button type="button" data-q="price">price</button>
+<button type="button" data-q="book demo">book demo</button>
+<button type="button" data-q="demo pizza shop">demo pizza shop</button>
+<button type="button" data-q="detroit">detroit</button>
+<button type="button" data-q="security">security</button>
+</div>
+<form id="f">
+<input id="input" placeholder="Type a command… e.g., demo pizza shop" autocomplete="off"/>
+<button id="send" type="submit" class="send">Send</button>
+</form>
+</div>
+
+<div class="card" id="offers">
+<h2 style="margin-top:0">What WebChatSales Offers</h2>
+<div class="four">
+<div class="offer">
+<h3>🤖 Autonomous AI Staff</h3>
+<ul>
+<li>Abby (Sales) answers questions & qualifies leads</li>
+<li>Brandon (Strategy) suggests offers & upsells</li>
+<li>Sable (Follow‑up) keeps conversations warm</li>
+<li>Gruff (Security) blocks spam & bad inputs</li>
+</ul>
+</div>
+<div class="offer">
+<h3>🌐 AI Websites & Social</h3>
+<ul>
+<li>Instant site drafts by business type</li>
+<li>30‑day social calendars & ready posts</li>
+<li>Multi‑location & multi‑product support</li>
+<li>Agency white‑label reports</li>
+</ul>
+</div>
+<div class="offer">
+<h3>📧 Outbound Lead Generation</h3>
+<ul>
+<li>Prospect lists by niche & geography</li>
+<li>Personalized outreach scripts (email/DM)</li>
+<li>Automatic follow‑ups and qualification</li>
+<li>Handoff when buyers are ready</li>
+</ul>
+</div>
+<div class="offer">
+<h3>📊 Activity & Analytics</h3>
+<ul>
+<li>Conversation transcripts & lead export</li>
+<li>Attribution on every demo/booking</li>
+<li>Daily summary emails</li>
+<li>Simple CRM sync</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Tony’s Pizza — Website Plan</h2>
+<div class="two">
+<div>
+<h3>Homepage</h3>
+<p>Hero with Detroit‑Style Deep Dish, CTA “Order Now”. Highlights: fresh ingredients, 20‑year legacy, 4.8★ reviews.</p>
+<h3>About</h3>
+<p>Family‑owned, community‑driven. Hand‑tossed dough and slow‑simmered sauce with local suppliers.</p>
+<h3>Services</h3>
+<ul><li>Dine‑In & Takeout</li><li>Online Ordering & Delivery</li><li>Family Catering Packages</li><li>Loyalty Program</li></ul>
+<h3>Contact</h3>
+<p>123 Main St, Detroit • (313) 555‑7890 • orders@tonyspizza.com • 11:00 a.m.–11:00 p.m.</p>
+</div>
+<div>
+<h3>7 Ready‑to‑Post Captions</h3>
+<ul>
+<li>Hot out of the oven. Try our Detroit‑Style Deep Dish tonight. #PizzaLovers #DetroitEats #TonysPizza</li>
+<li>Family night: 2 large pizzas + breadsticks for $19.99. #FamilyDinner #PizzaNight #DetroitFoodies</li>
+<li>Fresh, locally sourced ingredients. #FreshPizza #SupportLocal #DetroitEats</li>
+<li>“Best pizza in Detroit!” Come taste why. #CustomerLove #DetroitPizza #FoodieFinds</li>
+<li>Hosting a party? Our catering keeps the crew happy. #PartyPizza #DetroitEvents #PizzaTime</li>
+<li>Tag us to win a free pie. #TonysPizzaChallenge #PizzaGoals #DetroitFood</li>
+<li>Open late. Cravings don’t wait. #LateNightEats #PizzaFix #DetroitEats</li>
+</ul>
+<h3 style="margin-top:14px">30‑Day Calendar</h3>
+<div class="calendar">
+<div class="slot"><b>Week 1</b> Deep Dish promo • Family deal graphic • Kitchen BTS video</div>
+<div class="slot"><b>Week 2</b> Testimonial reel • Catering promo • “Guess the topping” poll</div>
+<div class="slot"><b>Week 3</b> Staff spotlight • Loyalty program highlight • Late‑night campaign</div>
+<div class="slot"><b>Week 4</b> Pizza challenge contest • Weekend special • Month‑in‑review carousel</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>What Clients Say</h2>
+<div class="testimonials">
+<div class="t">
+<div class="quote">“Booked three demos in week one. 'Sales While You Sleep' is real.”</div>
+<div class="name">Mike G.</div><div class="role">Contractor</div>
+</div>
+<div class="t">
+<div class="quote">“Pizza demo sold my partner in minutes. We launched the same day.”</div>
+<div class="name">Tasha R.</div><div class="role">Restaurant Owner</div>
+</div>
+<div class="t">
+<div class="quote">“Dark professional and fast. No filler, just results.”</div>
+<div class="name">Alex K.</div><div class="role">Marketing Director</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="pricing">
+<h2>Pricing</h2>
+<div class="pricing">
+<div class="plan">
+<h3>Starter</h3>
+<div class="price">$279 / month</div>
+<ul><li>Abby chat + lead capture</li><li>100 websites + posts</li></ul>
+</div>
+<div class="plan">
+<h3>Growth</h3>
+<div class="price">$799 / month</div>
+<ul><li>3 AI Sales Agents</li><li>500 websites + posts</li><li>Priority support</li></ul>
+</div>
+<div class="plan">
+<h3>Enterprise</h3>
+<div class="price">$1,999 / month</div>
+<ul><li>Unlimited websites + posts</li><li>White‑label + API</li><li>Dedicated support</li></ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="container">
+<div class="row">
+<div>© <span id="y"></span> WebChatSales • support@webchatsales.com</div>
+<div>Autonomous AI Sales Teams • SMB and Agency Ready</div>
+</div>
+</div>
+</footer>
+
+<script>
+/* Dependency‑free working chat */
+(function(){
+var chat = document.getElementById('chat');
+var input = document.getElementById('input');
+var form = document.getElementById('f');
+var year = document.getElementById('y'); if(year) year.textContent = new Date().getFullYear();
+
+function now(){ try{return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}catch(_){return '';} }
+function add(role, html){
+var row = document.createElement('div'); row.className = 'row ' + (role==='user'?'right':'left');
+var b = document.createElement('div'); b.className = 'bubble ' + (role==='user'?'user':'ai');
+var c = document.createElement('div');
+var safe = String(html).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+c.innerHTML = safe;
+var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = (role==='user'?'You':'Abby') + ' • ' + now();
+b.appendChild(c); b.appendChild(meta); row.appendChild(b); chat.appendChild(row); chat.scrollTop = chat.scrollHeight;
+}
+function bracket(s){ return "[ABBY]\n"+s+"\n[/ABBY]"; }
+function clean(s){ return String(s).replace(/\[ABBY\]|\[\/ABBY\]/g,'').trim(); }
+
+function pizzaSite(){
+return "**WEBCHATSALES AI GENERATED WEBSITE FOR TONY'S PIZZA**\n\n"
++"Homepage:\nWelcome to Tony's Pizza — Detroit's favorite spot for hot, fresh pies. Order online, reserve a table, or explore catering.\n\n"
++"About:\nServing authentic, hand‑tossed pizza for over twenty years.\n\n"
++"Services:\n- Dine‑In and Takeout\n- Online Ordering and Delivery\n- Family‑Size Catering Packages\n- Loyalty Program: Earn points with every slice\n\n"
++"Contact:\n123 Main Street, Detroit • (313) 555‑7890 • orders@tonyspizza.com • 11:00 a.m.–11:00 p.m.\n\n"
++"**SOCIAL MEDIA POSTS**\n"
++"1) Hot out of the oven. #PizzaLovers #DetroitEats\n"
++"2) Family night: two large pizzas + breadsticks for $19.99. #PizzaNight\n"
++"3) Locally sourced ingredients. #FreshPizza #SupportLocal";
+}
+
+function respond(q){
+var s = (q||'').trim().toLowerCase();
+if(!s) return bracket('Hi. Ask about pricing, book a demo, or try "demo pizza shop".');
+if(s==='price' || s==='pricing'){
+return bracket("Starter — $279/month\n- Abby chat and lead capture\n- 100 websites and social posts\n\n"
++"Growth — $799/month\n- Three AI Sales Agents\n- 500 websites and posts\n- Priority support\n\n"
++"Enterprise — $1,999/month\n- Unlimited websites and posts\n- White‑label, API, dedicated support");
+}
+if(s==='book demo' || s==='schedule demo'){ return bracket("Please provide your name and email so our team can contact you within 24 hours."); }
+if(s.indexOf('detroit')>-1){ return bracket("We are based in Detroit and serve businesses nationwide."); }
+if(s.indexOf('security')>-1){ return bracket("Enterprise-grade security: SSL encryption, GDPR compliance, and regular security audits."); }
+if(s.indexOf('demo ')===0 && s.indexOf('pizza')>-1){ return bracket(pizzaSite()); }
+if(s.indexOf('demo ')===0){
+var biz = q.slice(5).trim() || "business"; var slug = biz.replace(/\s+/g,'').toLowerCase();
+return bracket("**WEBCHATSALES AI GENERATED WEBSITE FOR "+biz.toUpperCase()+"**\n\n"
++"Homepage:\nWelcome to "+biz+" — your local destination for quality and service.\n\n"
++"About:\nAt "+biz+", we bring experience and passion to deliver the best for our community.\n\n"
++"Services:\n- Core Service 1\n- Core Service 2\n- Core Service 3\n\n"
++"Contact:\n123 Main Street, Detroit • (313) 555‑7890 • hello@"+slug+".com\n\n"
++"**SOCIAL MEDIA POSTS**\n1) Fresh update from "+biz+". #"+slug+" #Detroit #WebChatSales\n"
++"2) Big deal this week at "+biz+". #LocalBusiness #Growth\n"
++"3) Proud to serve Detroit with "+biz+" excellence. #DetroitPride #Automation");
+}
+return bracket('I can help with pricing, booking, or instant content. Try: price • book demo • demo pizza shop.');
+}
+
+function send(val){ add('user', val); setTimeout(function(){ add('ai', clean(respond(val))); }, 120); }
+
+form.addEventListener('submit', function(e){
+e.preventDefault();
+var v = (input && input.value || '').trim();
+if(!v) return;
+input.value='';
+send(v);
+input.focus();
+});
+
+// Quick buttons
+Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function(b){
+b.addEventListener('click', function(){ send(b.getAttribute('data-q')); });
+});
+
+// Welcome
+add('ai', clean(bracket('Hi. Ask about pricing, book a demo, or try "demo pizza shop".')));
+})();
+</script>
+</body>
+</html>
+```
